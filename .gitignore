@@ -1,0 +1,6 @@
+config/*
+!config/.gitkeep
+cache/*
+!cache/.gitkeep
+.env
+docker-compose.yaml

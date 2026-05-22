@@ -1,0 +1,15 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    env_file:
+      - .env
+    user: ${PUID:-1000}:${GUID:-1000}
+    ports:
+      - 8096:8096/tcp
+      - 7359:7359/udp
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      ## Add your videos directory
+      - "/your/videos/directory:/media"
